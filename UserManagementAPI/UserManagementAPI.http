@@ -1,0 +1,56 @@
+@UserManagementAPI_HostAddress = http://localhost:5030
+@token = demo-token-123
+
+### No token — expect 401 Unauthorized
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+### Invalid token — expect 401 Unauthorized
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer wrong-token
+Accept: application/json
+
+### Valid token — list users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Valid token — get one user
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Valid token — create user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": 0,
+  "name": "Carol Davis",
+  "email": "carol@techhive.com",
+  "department": "Finance"
+}
+
+### Valid token — update user
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Alice J. Updated",
+  "email": "alice@techhive.com",
+  "department": "Engineering"
+}
+
+### Valid token — delete user
+DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+Authorization: Bearer {{token}}
+
+### Trigger exception — expect 500 with JSON error envelope from error-handling middleware
+GET {{UserManagementAPI_HostAddress}}/api/boom
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
